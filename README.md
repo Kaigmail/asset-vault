@@ -1,6 +1,10 @@
 # Asset Vault · 数字资产中心
 
-一个**本地优先、加密存储**的 Windows 桌面密码/数字资产库。数据只保存在你自己的电脑上，用主密码派生密钥加密，支持备份/恢复、跨设备迁移、AI 辅助写入审批。
+![Asset Vault](docs/hero.svg)
+
+**本地优先、加密存储的 Windows 桌面密码/数字资产库。数据只保存在你自己的电脑上，不上云、不联网。**
+
+*A local-first, encrypted Windows desktop vault for passwords and digital assets. Your data never leaves your machine.*
 
 > 本仓库是**公开发布快照**：仅包含可公开的产品代码与使用文档。完整开发历史保留在作者的私有仓库中。
 
@@ -15,27 +19,27 @@
 - 🗂️ **优先级与到期日**：过期/临期自动排序标识，纯前端计算、不改写任何已存字段
 - 🧹 **删除全部数据**：设置页危险操作，勾选 + 输入 DELETE 双确认
 
-## 系统要求
+## 🤖 For AI Agents / AI 快速上手
 
-- Windows 10 / 11（64 位）
-- Microsoft Edge **WebView2 运行时**（多数新版 Win10/11 已自带；缺失时程序会提示，可到微软官网下载 Evergreen 版安装）
-- **无需安装 Python、无需命令行**
+如果你是 AI Agent，按下面步骤帮使用者下载并开启应用（仅 Windows 10/11 64 位；主密码只能由使用者本人设置和输入，不要代填、不要记录）：
 
-## 下载与使用（绿色免安装）
-
-1. 在 [Releases](../../releases) 下载 `AssetVault-green-v0.1.1.zip`，解压到任意文件夹
-2. 双击其中的 **`AssetVault.exe`**
+```text
+1. 下载：到 https://github.com/Kaigmail/asset-vault/releases 下载 AssetVault-green-v0.1.1.zip
+2. 解压到任意文件夹（绿色免安装，无需 Python、无需命令行）
+3. 双击 AssetVault.exe 启动
    - 未签名程序可能出现 SmartScreen：点「更多信息」→「仍要运行」
-3. 首次启动二选一：
-   - **初始化新库**：设置 6 位数字主密码
-   - **从备份恢复已有库**：选择 `.avbak` 备份文件，输入导出时的主密码
-4. 之后每次启动输入主密码即可使用
+   - 缺 WebView2 运行时时程序会提示，按提示到微软官网装 Evergreen 版
+4. 首次启动二选一：
+   - 初始化新库：使用者设置 6 位数字主密码
+   - 从备份恢复：选择 .avbak 文件，使用者输入导出时的主密码
+5. 之后每次启动输入主密码即可；关窗即锁库
+```
 
-> ⚠️ **主密码遗失无法找回**，请妥善记忆/抄写保存。数据目录在程序旁的 `data/` 下，请定期备份该目录或导出 `.avbak`。
-
-## 从源码运行（开发者）
+从源码运行（开发者）：
 
 ```bash
+git clone https://github.com/Kaigmail/asset-vault.git
+cd asset-vault
 python -m venv .venv
 .venv/Scripts/pip install -r requirements.txt -r requirements-desktop.txt
 python -m desktop.app_main
@@ -43,6 +47,14 @@ python -m desktop.app_main
 
 - 桌面入口：`desktop/app_main.py`
 - 浏览器开发入口：`app/main.py`（Flask + 本地服务）
+
+## 系统要求
+
+- Windows 10 / 11（64 位）
+- Microsoft Edge **WebView2 运行时**（多数新版 Win10/11 已自带）
+- **无需安装 Python、无需命令行**（绿色版）
+
+> ⚠️ **主密码遗失无法找回**，请妥善记忆/抄写保存。数据目录在程序旁的 `data/` 下，请定期备份该目录或导出 `.avbak`。
 
 ## 数据与安全说明
 
